@@ -1,6 +1,8 @@
 /**
  * Throwaway-but-kept probe. Run with: npx tsx scripts/probe.ts
  *
+ * Pass topic slugs to probe only those: npx tsx scripts/probe.ts fomc-mar-2027-no-change ...
+ *
  * Purpose: prove, against the live APIs, the three things this app's correctness rests on
  * before trusting either adapter.
  *   1. Kalshi's orderbook is bids-only, and yes_ask really does equal 1 - (best NO bid).
@@ -29,11 +31,19 @@ interface SeedEntry {
   polymarketSlug: string;
 }
 
-const topics: SeedEntry[] = JSON.parse(readFileSync('server/seed/topics.json', 'utf8'));
+const allTopics: SeedEntry[] = JSON.parse(readFileSync('server/seed/topics.json', 'utf8'));
+const wanted = process.argv.slice(2);
+const topics = wanted.length ? allTopics.filter((t) => wanted.includes(t.slug)) : allTopics;
 
-async function verifyKalshiOrderbook(ticker: string) {
+/** Returns false when the market is no longer on the live endpoint. */
+async function verifyKalshiOrderbook(ticker: string): Promise<boolean> {
   console.log(`\n[1] Kalshi bids-only orderbook: ${ticker}`);
   const { market } = await get(`${K}/markets/${ticker}`);
+  // Kalshi moves settled markets to /historical/markets, so the live endpoint 404s on them.
+  if (!market) {
+    console.log('    not on the live endpoint (settled markets move to /historical); skipping.');
+    return false;
+  }
   const book = (await get(`${K}/markets/${ticker}/orderbook`)).orderbook_fp ?? {};
   const yesSide: [string, string][] = book.yes_dollars ?? [];
   const noSide: [string, string][] = book.no_dollars ?? [];
@@ -50,6 +60,7 @@ async function verifyKalshiOrderbook(ticker: string) {
       ? '    OK: derivation agrees with the market object, so reading yes_ask directly is safe.'
       : '    MISMATCH: do not trust yes_ask_dollars; derive from the book instead.',
   );
+  return true;
 }
 
 async function verifyPolymarketShapes(marketId: string) {
@@ -71,10 +82,13 @@ async function verifyPolymarketShapes(marketId: string) {
 }
 
 async function main() {
-  const first = topics[0];
-  if (first) {
-    await verifyKalshiOrderbook(first.kalshiTicker);
-    await verifyPolymarketShapes(first.polymarketId);
+  // With slugs given, check the Kalshi book for each. Otherwise check the first topic still live.
+  for (const t of topics) {
+    const live = await verifyKalshiOrderbook(t.kalshiTicker);
+    if (live && !wanted.length) {
+      await verifyPolymarketShapes(t.polymarketId);
+      break;
+    }
   }
 
   console.log('\n[3] Normalized VenueQuotes for every seeded topic\n');

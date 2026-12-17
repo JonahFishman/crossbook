@@ -100,6 +100,76 @@
     "polymarketUrl": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
   },
   {
+    "slug": "fomc-jan-2027-hike-25",
+    "label": "Fed hikes 25bps at the January 2027 meeting",
+    "resolutionNote": "Both resolve on the FOMC's January 2027 decision for the upper bound of the target federal funds range, for a 25bps hike. The Fed's calendar lists the meeting as 26-27 Jan 2027. Kalshi's rule names the decision day, 27 Jan; Polymarket's names the meeting \"scheduled for January 26-27, 2027\". Kalshi phrases every outcome as a hike of N bps; Polymarket as an increase, decrease or no change. If the meeting does not happen, both settle on no change. One edge differs on paper: Polymarket rounds an off-grid move such as 12.5bps up to 25, and Kalshi's rules do not say. Same meeting, same measure, same date.",
+    "exactMatch": true,
+    "kalshiTicker": "KXFEDDECISION-27JAN-H25",
+    "kalshiEventTicker": "KXFEDDECISION-27JAN",
+    "polymarketId": "3215013",
+    "polymarketUrl": "https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+  },
+  {
+    "slug": "fomc-mar-2027-no-change",
+    "label": "Fed holds rates at the March 2027 meeting",
+    "resolutionNote": "Both resolve on the FOMC's March 2027 decision for the upper bound of the target federal funds range, for a 0bps hike, i.e. no change. The Fed's calendar lists the meeting as 16-17 Mar 2027. Kalshi's rule names the decision day, 17 Mar; Polymarket's names the meeting \"scheduled for March 16-17, 2027\". Kalshi phrases every outcome as a hike of N bps; Polymarket as an increase, decrease or no change. If the meeting does not happen, both settle on no change. One edge differs on paper: Polymarket rounds an off-grid move such as 12.5bps up to 25, and Kalshi's rules do not say. Same meeting, same measure, same date.",
+    "exactMatch": true,
+    "kalshiTicker": "KXFEDDECISION-27MAR-H0",
+    "kalshiEventTicker": "KXFEDDECISION-27MAR",
+    "polymarketId": "6322991",
+    "polymarketUrl": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-march-2027-meeting"
+  },
+  {
+    "slug": "fomc-mar-2027-hike-25",
+    "label": "Fed hikes 25bps at the March 2027 meeting",
+    "resolutionNote": "Both resolve on the FOMC's March 2027 decision for the upper bound of the target federal funds range, for a 25bps hike. The Fed's calendar lists the meeting as 16-17 Mar 2027. Kalshi's rule names the decision day, 17 Mar; Polymarket's names the meeting \"scheduled for March 16-17, 2027\". Kalshi phrases every outcome as a hike of N bps; Polymarket as an increase, decrease or no change. If the meeting does not happen, both settle on no change. One edge differs on paper: Polymarket rounds an off-grid move such as 12.5bps up to 25, and Kalshi's rules do not say. Same meeting, same measure, same date.",
+    "exactMatch": true,
+    "kalshiTicker": "KXFEDDECISION-27MAR-H25",
+    "kalshiEventTicker": "KXFEDDECISION-27MAR",
+    "polymarketId": "6322992",
+    "polymarketUrl": "https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
+  },
+  {
+    "slug": "fomc-apr-2027-no-change",
+    "label": "Fed holds rates at the April 2027 meeting",
+    "resolutionNote": "Both resolve on the FOMC's April 2027 decision for the upper bound of the target federal funds range, for a 0bps hike, i.e. no change. The Fed's calendar lists the meeting as 27-28 Apr 2027. Kalshi's rule names the decision day, 28 Apr; Polymarket's names the meeting \"scheduled to conclude on April 28, 2027\". Kalshi phrases every outcome as a hike of N bps; Polymarket as an increase, decrease or no change. If the meeting does not happen, both settle on no change. One edge differs on paper: Polymarket rounds an off-grid move such as 12.5bps up to 25, and Kalshi's rules do not say. Same meeting, same measure, same date.",
+    "exactMatch": true,
+    "kalshiTicker": "KXFEDDECISION-27APR-H0",
+    "kalshiEventTicker": "KXFEDDECISION-27APR",
+    "polymarketId": "6353937",
+    "polymarketUrl": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-april-2027-meeting"
+  },
+  {
+    "slug": "fomc-apr-2027-hike-25",
+    "label": "Fed hikes 25bps at the April 2027 meeting",
+    "resolutionNote": "Both resolve on the FOMC's April 2027 decision for the upper bound of the target federal funds range, for a 25bps hike. The Fed's calendar lists the meeting as 27-28 Apr 2027. Kalshi's rule names the decision day, 28 Apr; Polymarket's names the meeting \"scheduled to conclude on April 28, 2027\". Kalshi phrases every outcome as a hike of N bps; Polymarket as an increase, decrease or no change. If the meeting does not happen, both settle on no change. One edge differs on paper: Polymarket rounds an off-grid move such as 12.5bps up to 25, and Kalshi's rules do not say. Same meeting, same measure, same date.",
+    "exactMatch": true,
+    "kalshiTicker": "KXFEDDECISION-27APR-H25",
+    "kalshiEventTicker": "KXFEDDECISION-27APR",
+    "polymarketId": "6353938",
+    "polymarketUrl": "https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-april-2027-meeting"
+  },
+  {
+    "slug": "fomc-jun-2027-no-change",
+    "label": "Fed holds rates at the June 2027 meeting",
+    "resolutionNote": "Both resolve on the FOMC's June 2027 decision for the upper bound of the target federal funds range, for a 0bps hike, i.e. no change. The Fed's calendar lists the meeting as 8-9 Jun 2027. Kalshi's rule names the decision day, 9 Jun; Polymarket's names the meeting \"scheduled for June 9, 2027\". Kalshi phrases every outcome as a hike of N bps; Polymarket as an increase, decrease or no change. If the meeting does not happen, both settle on no change. One edge differs on paper: Polymarket rounds an off-grid move such as 12.5bps up to 25, and Kalshi's rules do not say. Same meeting, same measure, same date.",
+    "exactMatch": true,
+    "kalshiTicker": "KXFEDDECISION-27JUN-H0",
+    "kalshiEventTicker": "KXFEDDECISION-27JUN",
+    "polymarketId": "7707954",
+    "polymarketUrl": "https://polymarket.com/market/will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting"
+  },
+  {
+    "slug": "fomc-jun-2027-hike-25",
+    "label": "Fed hikes 25bps at the June 2027 meeting",
+    "resolutionNote": "Both resolve on the FOMC's June 2027 decision for the upper bound of the target federal funds range, for a 25bps hike. The Fed's calendar lists the meeting as 8-9 Jun 2027. Kalshi's rule names the decision day, 9 Jun; Polymarket's names the meeting \"scheduled for June 9, 2027\". Kalshi phrases every outcome as a hike of N bps; Polymarket as an increase, decrease or no change. If the meeting does not happen, both settle on no change. One edge differs on paper: Polymarket rounds an off-grid move such as 12.5bps up to 25, and Kalshi's rules do not say. Same meeting, same measure, same date.",
+    "exactMatch": true,
+    "kalshiTicker": "KXFEDDECISION-27JUN-H25",
+    "kalshiEventTicker": "KXFEDDECISION-27JUN",
+    "polymarketId": "7707955",
+    "polymarketUrl": "https://polymarket.com/market/will-the-fed-increase-interest-rates-by-25-bps-after-the-june-2027-meeting"
+  },
+  {
     "slug": "oscar-best-picture-odyssey",
     "label": "The Odyssey wins Best Picture",
     "resolutionNote": "Both resolve on Best Picture at the 99th Academy Awards for the same film. Kalshi lists a later administrative close date, but the resolving event is the single ceremony.",

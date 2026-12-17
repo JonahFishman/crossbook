@@ -61,8 +61,8 @@ Then:
 ```bash
 npm install
 npx prisma migrate deploy   # tables
-npm run seed                # the 14 pairs
-npm run probe               # fetch prices once so the board isn't empty
+npm run seed                # the 21 pairs
+npm run probe               # check both APIs and print every pair's prices (optional)
 
 npm run dev:server          # :3000
 npm run dev:client          # :5173, proxies /api
