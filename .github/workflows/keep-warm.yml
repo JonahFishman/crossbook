@@ -1,0 +1,34 @@
+name: Keep warm
+
+# Render's free tier sleeps the service after 15 minutes without traffic, which also stops
+# the poller, so prices go stale until someone visits. Requesting the board every 10 minutes
+# keeps it awake.
+#
+# Only during the day (13:00 to 22:59 UTC, 8am to 6pm Eastern in winter). The poller queries
+# Postgres every 5 minutes, so an awake service keeps the Neon compute awake too. All day
+# would use about 186 CU-hours a month against the free plan's 100, and Neon suspends the
+# database once that runs out. Ten hours a day is about 78.
+on:
+  schedule:
+    - cron: '*/10 13-22 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Request /api/topics
+        run: |
+          url=https://crossbook-682l.onrender.com/api/topics
+          for attempt in 1 2; do
+            # A cold start takes about a minute, so allow two.
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 120 "$url" || true)
+            echo "Attempt $attempt: HTTP ${code:-none}"
+            case "$code" in 2??) exit 0 ;; esac
+            [ "$attempt" = 1 ] && sleep 30
+          done
+          # A missed ping only means the board may sleep until the next one, so warn, don't fail.
+          echo "::warning::Board did not answer with 2xx after two tries (last HTTP ${code:-none})."
